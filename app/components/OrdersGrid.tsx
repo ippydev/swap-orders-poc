@@ -3,11 +3,15 @@
 import { useCallback, useMemo, useRef } from "react";
 import { AgGridReact } from "ag-grid-react";
 import {
+  AllCommunityModule,
   ColDef,
   GetRowIdParams,
   GridReadyEvent,
+  ModuleRegistry,
   themeQuartz,
 } from "ag-grid-community";
+
+ModuleRegistry.registerModules([AllCommunityModule]);
 import { useAppSelector } from "../store/hooks";
 import { SwapOrder } from "../store/ordersSlice";
 
