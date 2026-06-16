@@ -8,10 +8,13 @@ import {
   GetRowIdParams,
   GridReadyEvent,
   ModuleRegistry,
+  colorSchemeDarkBlue,
   themeQuartz,
 } from "ag-grid-community";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
+
+const darkTheme = themeQuartz.withPart(colorSchemeDarkBlue);
 import { useAppSelector } from "../store/hooks";
 import { SwapOrder } from "../store/ordersSlice";
 
@@ -131,10 +134,10 @@ export function OrdersGrid() {
           </span>
         </div>
       </div>
-      <div className="flex-1 ag-theme-quartz-dark">
+      <div className="flex-1">
         <AgGridReact<SwapOrder>
           ref={gridRef}
-          theme={themeQuartz}
+          theme={darkTheme}
           rowData={orders}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
