@@ -10,7 +10,7 @@ let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
 const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? "ws://localhost:8080";
 
-function connect(dispatch: AppDispatch) {
+export function connectWs(dispatch: AppDispatch) {
   if (socket) return;
 
   socket = new WebSocket(WS_URL);
@@ -43,7 +43,7 @@ function connect(dispatch: AppDispatch) {
     socket = null;
     dispatch(setConnected(false));
     console.log("[WS] disconnected — reconnecting in 3s");
-    reconnectTimer = setTimeout(() => connect(dispatch), 3000);
+    reconnectTimer = setTimeout(() => connectWs(dispatch), 3000);
   };
 
   socket.onerror = (err) => {
@@ -52,10 +52,6 @@ function connect(dispatch: AppDispatch) {
   };
 }
 
-export const wsMiddleware: Middleware = (store) => (next) => (action) => {
-  // Trigger connection on first action (app init)
-  if (!socket && typeof window !== "undefined") {
-    connect(store.dispatch as AppDispatch);
-  }
+export const wsMiddleware: Middleware = () => (next) => (action) => {
   return next(action);
 };
