@@ -1,5 +1,3 @@
-"use client";
-
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { acknowledgeAlert, clearAll, ValidationAlert } from "../store/alertsSlice";
 

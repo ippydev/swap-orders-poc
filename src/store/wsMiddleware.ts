@@ -1,5 +1,3 @@
-"use client";
-
 import { Middleware } from "@reduxjs/toolkit";
 import { upsertOrder, upsertOrders, setConnected } from "./ordersSlice";
 import { addAlert } from "./alertsSlice";
@@ -8,7 +6,7 @@ import type { AppDispatch } from "./store";
 let socket: WebSocket | null = null;
 let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL ?? "ws://localhost:8080";
+const WS_URL = import.meta.env.VITE_WS_URL ?? "ws://localhost:8080";
 
 export function connectWs(dispatch: AppDispatch) {
   if (socket) return;
